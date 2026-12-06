@@ -205,6 +205,28 @@ body.coaching #rest{bottom:calc(74px + env(safe-area-inset-bottom))}
 .vbar{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:8px;align-items:center;margin:6px 0 10px}
 .vbar .num{text-align:center;font-size:24px;white-space:nowrap}
 .sig{width:100%;min-height:150px;border:0;border-radius:16px;background:var(--card2);font-family:var(--disp);font-style:italic;font-weight:800;font-size:clamp(28px,8vw,40px);text-transform:uppercase;padding:12px}
+.lvl{background:var(--card);border-radius:18px;padding:14px;margin:14px 0}
+.lh{display:flex;flex-wrap:wrap;justify-content:space-between;gap:4px 12px;align-items:baseline}
+.lh b{font-family:var(--disp);font-style:italic;font-weight:800;font-size:24px;text-transform:uppercase;line-height:1.1}
+.lh span{font-weight:700;color:var(--mute)}
+.bar,.ib{height:10px;border-radius:99px;background:var(--card2);margin:8px 0 6px;overflow:hidden}
+.bar i,.ib i{display:block;height:100%;border-radius:inherit}
+.bar i{background:linear-gradient(90deg,var(--red),#f2a03a)}
+.tip{border-left:4px solid var(--ju)}.tip b{display:block;margin-bottom:4px}
+.imp{margin:12px 0}.ih{display:flex;flex-wrap:wrap;justify-content:space-between;gap:2px 12px;font-size:15px}.ih span{color:var(--mute);font-size:14px}.imp small{color:var(--mute);font-size:13px}
+.cal{max-width:340px;display:grid;grid-template-columns:2.4em repeat(7,minmax(0,1fr));gap:4px;font-size:11px;color:var(--mute);text-align:center;align-items:center;margin:10px 0 6px}
+.cal i{aspect-ratio:1;border-radius:6px;border:1px solid var(--line)}
+.cal i.p{border:0;box-shadow:inset 0 0 0 2px var(--red)}.cal i.d{border:0;background:var(--red)}.cal i.miss{border:0;background:var(--card2)}.cal i.o{opacity:.55}
+.cal i.t{outline:2px solid var(--ink);outline-offset:1px}
+.rh{display:flex;gap:6px;align-items:flex-end;margin:12px 0 6px}
+.rh div{flex:1;min-width:0;display:flex;flex-direction:column;align-items:center;gap:4px}
+.rh i{display:block;width:100%;max-width:28px;border-radius:6px 6px 2px 2px}.rh small{font-size:11px;color:var(--mute)}
+.grid3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}.grid3 label{display:grid;gap:4px;font-size:14px;color:var(--mute)}.grid3 input{width:100%;color:var(--ink)}
+.ivo{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 14px;margin:12px 0}
+.ivd.work #ivt{color:var(--grn)}.ivd.rest #ivt{color:var(--ju)}
+#mbpm{width:100%;accent-color:var(--red);min-height:36px}
+.mdot{width:18px;height:18px;border-radius:50%;background:var(--card2)}.mdot.on{background:var(--red)}
+.dunk{display:grid;grid-template-columns:110px minmax(0,1fr);gap:14px;align-items:center;margin-top:12px}.dunk svg{width:100%;height:auto;display:block}
 .sig.go{background:var(--grn);color:#fff}.sig.bad{background:var(--red);color:#fff}
 @media (prefers-reduced-motion:no-preference){.view:not([hidden]){animation:vin .22s ease-out}@keyframes vin{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}.medal{transition:transform .2s}.badge:not(.off) .medal:hover{transform:scale(1.06)}}
 @media (prefers-reduced-motion:no-preference){.set,.cell,.btn,.go,.exc{transition:background .15s,transform .12s}.set:active,.btn:active,.go:active,.exc:active{transform:scale(.95)}}
@@ -239,6 +261,14 @@ body.coaching #rest{bottom:calc(74px + env(safe-area-inset-bottom))}
       <div class="row"><select id="vdist" hidden aria-label="Strecke"><option value="s10">10 m</option><option value="s30">30 m</option></select><button class="btn grn" id="vsave" hidden>In Fortschritt speichern</button></div>
     </div></div>
   <div class="card"><h3>Startsignal</h3><p class="small mute">Für den Sprintstart: Nach „Fertig“ kommt der Startpiep zu einem zufälligen Zeitpunkt. Zum Reaktionstest beim Piep sofort tippen.</p><button class="sig" id="sig">Tippen zum Starten</button></div>
+  <div class="card ivd" id="ivc"><h3>Intervall-Timer</h3><p class="small mute">Für Sprintserien und Kondition. Piept beim Wechsel, die letzten 3 Sekunden zählt er herunter. Der Bildschirm bleibt an.</p>
+    <div class="grid3"><label>Arbeit (s)<input id="ivw" inputmode="numeric" value="20"></label><label>Pause (s)<input id="ivp" inputmode="numeric" value="40"></label><label>Runden<input id="ivr" inputmode="numeric" value="6"></label></div>
+    <div class="ivo"><span class="res" id="ivt" style="font-size:64px">0 s</span><span class="small mute" id="ivph"></span></div>
+    <button class="btn red full" id="ivgo">Start</button></div>
+  <div class="card"><h3>Metronom</h3><p class="small mute">Takt für schnelle Fußarbeit (A-Skips, Fußgelenksprünge): jeder Piep ein Bodenkontakt. Steigern, solange es sauber bleibt.</p>
+    <div class="vbar"><span class="mdot" id="mdot"></span><input type="range" id="mbpm" min="80" max="300" step="5" value="160" aria-label="Schläge pro Minute"><span class="num" id="mval">160</span></div>
+    <p class="small mute" style="margin-bottom:10px">Schläge pro Minute</p>
+    <button class="btn red full" id="mgo">Start</button></div>
   <div class="card"><h3>Pausentimer</h3><div class="row" id="restpre"></div></div>
   <div class="card"><h3>Stoppuhr</h3>
     <div class="res" id="sw" style="font-size:64px">0:00.00</div>
@@ -255,6 +285,11 @@ body.coaching #rest{bottom:calc(74px + env(safe-area-inset-bottom))}
   <div class="card"><h3>Maximalkraft schätzen</h3>
     <div class="grid2"><label>Gewicht (kg)<input id="rmk" inputmode="decimal" value="80"></label><label>Wiederholungen<input id="rmr" inputmode="numeric" value="5"></label></div>
     <p><span class="res" id="rmo"></span> <span class="mute small" id="rmb"></span></p></div>
+  <div class="card"><h3>Dunk-Check</h3><p class="small mute">Kommst du an den Basketballring (3,05 m)? Reichhöhe: stehend, Arm gestreckt, an der Wand gemessen.</p>
+    <div class="grid2"><label>Körpergröße (cm)<input id="dh" inputmode="numeric"></label><label>Reichhöhe (cm, optional)<input id="dr" inputmode="numeric"></label><label>Sprunghöhe (cm)<input id="dj" inputmode="decimal"></label></div>
+    <label class="row" style="margin-top:12px;font-size:15px"><input type="checkbox" id="da" style="min-height:24px;width:24px"> Mit Anlauf (grob +15 %)</label>
+    <div class="dunk"><svg id="dsvg" viewBox="0 0 200 210" aria-hidden="true"></svg><div><span class="res" id="dres"></span><p class="small mute" id="dtxt"></p></div></div>
+    <div class="lg" style="margin-top:10px"><span><i style="background:var(--mute);opacity:.45"></i>Reichhöhe</span><span><i style="background:var(--ju)"></i>Sprung</span><span><i style="background:var(--red)"></i>Ring</span><span><i style="background:var(--grn)"></i>Dunk</span></div></div>
   <h2>Grundlagen</h2>
   <div id="know"></div>
   <h2>Einstellungen</h2>
@@ -265,6 +300,8 @@ body.coaching #rest{bottom:calc(74px + env(safe-area-inset-bottom))}
   <p class="small mute" style="margin-top:14px">Trainingstage</p>
   <div class="grid2" id="days"></div>
   <label class="row" style="margin-top:14px;font-size:15px"><input type="checkbox" id="beep" style="min-height:24px;width:24px"> Ton am Ende der Pause</label>
+  <p class="small mute" style="margin-top:14px">Aussehen</p>
+  <div class="chips" id="theme" style="margin-top:6px"></div>
   <h2>Sicherung</h2>
   <div class="row"><button class="btn ghost" id="exp">Daten kopieren</button><button class="btn ghost" id="impb">Daten einfügen</button><button class="btn ghost" id="rst">Alles löschen</button></div>
   <div id="impw" hidden style="margin-top:10px"><textarea id="imp" placeholder="Kopierte Daten hier einfügen"></textarea><button class="btn" id="impgo" style="margin-top:8px">Übernehmen</button></div>
@@ -522,8 +559,8 @@ function rHeute(){
     <div class="weeks" aria-hidden="true">${Array.from({length:W12},(_,i)=>`<i class="${wkDone(i+1)?'d':''}${i+1===w?' c':''}"></i>`).join('')}</div>
     <div class="chips">${'ABCD'.split('').map(x=>`<button class="chip" data-ses="${x}" aria-pressed="${x===s}">${x}<small>${D[state.days[x]]??''}</small></button>`).join('')}${!isToday&&cw>=1&&cw<=W12?'<button class="chip" data-now>Heute</button>':''}</div>
     <button class="go" id="coachgo">${pr.d?'Training fortsetzen':'Training starten'}<span>›</span></button></div>
-  <div class="pad">${info}${!TESTDAY[k]&&!pr.done&&!p.s[s].opt?readyCard(lg):''}${list}
-  <div class="grp">Notiz</div>
+  <div class="pad">${lvlCard()}${info}${!TESTDAY[k]&&!pr.done&&!p.s[s].opt?readyCard(lg):''}${list}
+  ${tipCard()}<div class="grp">Notiz</div>
   <textarea id="note" placeholder="Wie lief es? Schmerzen, Schlaf, Bestwerte"></textarea>
   <div class="row" style="margin-top:12px">${TESTDAY[k]?'<a class="btn red" href="#fortschritt">Testwerte eintragen</a>':''}
   <button class="btn ${pr.done?'ghost':'grn'}" id="done">${pr.done?'Erledigt. Rückgängig machen':'Einheit abschließen'}</button></div></div>`;
@@ -532,14 +569,14 @@ function rHeute(){
 
 /* ===================== Trainingsmodus ===================== */
 let ci=-1;
-function coach(i){const it=items(sel.w,sel.s);ci=Math.max(0,Math.min(it.length-1,i));const[id,n,r]=it[ci],e=EX[id],lg=state.log[sel.w+sel.s]||{},c=(lg.sets||{})[ci]||0,lk=e.kg?lastKg(id,sel.w,sel.s):null;
+function coach(i){wake(true);const it=items(sel.w,sel.s);ci=Math.max(0,Math.min(it.length-1,i));const[id,n,r]=it[ci],e=EX[id],lg=state.log[sel.w+sel.s]||{},c=(lg.sets||{})[ci]||0,lk=e.kg?lastKg(id,sel.w,sel.s):null;
   document.body.classList.add('coaching');
   $('#coach').innerHTML=`<div class="stage ${CC[e.k]}"><svg viewBox="-20 -42 240 240" id="cst"></svg><div class="cbar">${it.map((x,j)=>`<i class="${((lg.sets||{})[j]||0)>=x[1]||j<ci?'d':''}"></i>`).join('')}</div><button class="shx" id="cx" aria-label="Training schließen" style="top:calc(10px + env(safe-area-inset-top))">×</button><span class="cnum">Übung ${ci+1} von ${it.length}</span></div>
   <div class="cbody ${CC[e.k]}"><h1 style="font-size:clamp(34px,9vw,48px)">${esc(e.n)}</h1><span class="rep" style="font-size:28px">${n>1?n+' × ':''}${esc(r)}</span>
   <div class="sets">${Array.from({length:n},(_,j)=>`<button class="set${j<c?' on':''}" data-set="${ci},${j}" aria-label="Satz ${j+1}">${j+1}</button>`).join('')}${e.kg?`<label class="kg">${lk?'zuletzt '+esc(lk)+' ·':''} kg <input inputmode="decimal" data-kg="${id}" value="${esc(lg.kg?.[id]??'')}" placeholder="${esc(lk??'')}"></label>`:''}</div>
   <ol class="steps" style="margin-top:18px">${e.c.map(x=>`<li><span>${esc(x)}</span></li>`).join('')}</ol>${e.w?`<p class="mute">${esc(e.w)}</p>`:''}${e.a?`<p><b>Ohne Gerät:</b> ${esc(e.a)}</p>`:''}${yt(e)}</div>`;
   $('#coach').hidden=false;$('#coach').scrollTop=0;$('#cprev').disabled=ci===0;$('#cnext').textContent=ci===it.length-1?'Einheit abschließen':'Weiter';play($('#cst'),id)}
-function coachEnd(){$('#coach').hidden=true;$('#coach').innerHTML='';ci=-1;document.body.classList.remove('coaching');cancelAnimationFrame(anim);rHeute()}
+function coachEnd(){wake(false);$('#coach').hidden=true;$('#coach').innerHTML='';ci=-1;document.body.classList.remove('coaching');cancelAnimationFrame(anim);rHeute()}
 
 /* ===================== Plan ===================== */
 function rPlan(){
@@ -574,6 +611,11 @@ function rProg(){
   <label class="goal">Ziel ${esc(m.n)} <input id="goal" inputmode="decimal" value="${esc(state.goal?.[m.k]??'')}" placeholder="z. B. ${m.k==='cmj'?'50':m.k==='broad'?'260':m.k==='s10'?'1,75':m.k==='s30'?'4,20':'100'}"> ${m.u} <span class="mute small">${goalTxt(m)}</span></label>
   <h2>Erfolge</h2>
   <div class="badges">${BADGES.map(([key,n,id,c,t])=>`<div class="badge ${c}${t()?'':' off'}"><span class="medal">${still(id)}</span>${esc(n)}</div>`).join('')}</div>
+  <button class="btn ghost full" id="share">Fortschritt als Bild teilen</button>
+  <h2>Bestwerte</h2>${impHTML()}
+  <h2>Trainingskalender</h2>${calHTML()}
+  <div class="lg"><span><i style="background:var(--red)"></i>geschafft</span><span><i style="box-shadow:inset 0 0 0 2px var(--red)"></i>geplant</span><span><i style="background:var(--card2)"></i>verpasst</span></div>
+  <h2>Tagesform</h2>${readyHist()}
   <h2>Test eintragen</h2>
   <form id="tf"><div class="grid2"><label>Datum<input type="date" id="td" value="${ymd(today())}"></label>${MET.map(x=>`<label>${esc(x.n)} (${x.u})<input inputmode="decimal" id="t_${x.k}" placeholder="${x.k==='bw'?esc(state.bw):''}"></label>`).join('')}</div>
   <p class="small mute">Leere Felder bleiben leer. Kniebeuge max schätzt der Rechner unter Tools.</p>
@@ -606,6 +648,8 @@ function draw(s,m){
 function rTools(){
   $('#restpre').innerHTML=[60,90,120,180,240].map(s=>`<button class="chip" data-rest="${s}">${restTxt(s)}</button>`).join('');
   $('#know').innerHTML=KNOW.map(([h,t])=>`<details><summary>${esc(h)}</summary><p>${esc(t)}</p></details>`).join('');
+  $('#theme').innerHTML=[['','Automatisch'],['light','Hell'],['dark','Dunkel']].map(([v,n])=>`<button class="chip" data-theme="${v}" aria-pressed="${(state.theme||'')===v}">${n}</button>`).join('');
+  ['dh','dr','dj'].forEach(k=>$('#'+k).value=state[k]??'');if(!$('#dj').value&&series('cmj').length)$('#dj').value=fmt(bestOf(MET[0]),1);
   $('#st').value=state.start;$('#bw').value=state.bw;$('#beep').checked=state.beep;
   $('#days').innerHTML='ABCD'.split('').map(x=>`<label class="field">${x}: ${esc(PH[0].s[x].n)}<select data-day="${x}">${D.map((d,i)=>`<option value="${i}"${state.days[x]===i?' selected':''}>${d}</option>`).join('')}</select></label>`).join('');
   calc();
@@ -614,6 +658,9 @@ function calc(){
   const f=num($('#fjf').value),fs=num($('#fjs').value);
   if(f&&fs){const t=f/fs,h=9.81*t*t/8*100;$('#fjr').textContent=fmt(h,1)+' cm';$('#fjt').textContent='Flugzeit '+fmt(t*1000,0)+' ms'}else{$('#fjr').textContent='';$('#fjt').textContent=''}
   const sf=num($('#spf').value),ss=num($('#sps').value);$('#spr').textContent=sf&&ss?fmt(sf/ss,2)+' s':'';
+  const dh=num($('#dh').value),dr=num($('#dr').value),dj=num($('#dj').value),reach=dr||(dh?Math.round(dh*1.33):null);
+  if(reach&&dj){const t=reach+dj*($('#da').checked?1.15:1),d=t-305;$('#dres').textContent=fmt(t,0)+' cm';$('#dtxt').textContent=(dr?'':'Reichhöhe geschätzt: '+reach+' cm. ')+(d>=15?'Dunk ist drin! '+fmt(d,0)+' cm über dem Ring.':d>=0?'Ring berührt. Für einen Dunk fehlen etwa '+fmt(15-d,0)+' cm.':'Bis zum Ring fehlen noch '+fmt(-d,0)+' cm.');drawDunk(reach,t)}
+  else{$('#dres').textContent='';$('#dtxt').textContent='Größe oder Reichhöhe und Sprunghöhe eintragen.';drawDunk(0,0)}
   const k=num($('#rmk').value),r=num($('#rmr').value),bw=num(state.bw);
   if(k&&r&&r<=12){const o=r===1?k:k*(1+r/30);$('#rmo').textContent=fmt(o,1)+' kg';$('#rmb').textContent=bw?'= '+fmt(o/bw,2)+' × Körpergewicht':'Körpergewicht eintragen für das Verhältnis'}else{$('#rmo').textContent=r>12?'max. 12 Wdh.':'';$('#rmb').textContent=''}
 }
@@ -644,9 +691,67 @@ $('#sig').onclick=()=>{unlock();
   else if(sigS===1){sigTm.forEach(clearTimeout);sigS=0;sigSet('Fehlstart! Nochmal tippen','bad');tone(180,.5)}
   else{sigTm.forEach(clearTimeout);sigS=0;const r=(performance.now()-sigT)/1000;sigSet('Reaktion '+fmt(r,2)+' s')}};
 
+/* Level, Tipp, Countdown */
+const LV='Rookie Starter Läufer Springer Sprinter Athlet Rakete Überflieger Profi Legende'.split(' ');
+function level(){let sets=0;Object.values(state.log).forEach(l=>Object.values(l.sets||{}).forEach(n=>sets+=+n||0));
+  const xp=sets*10+doneN()*60+state.tests.length*40+(state.seen||[]).length*25;let n=1;while(n<LV.length&&xp>=120*n*n)n++;
+  return{n,name:LV[n-1],xp,a:120*(n-1)**2,b:n<LV.length?120*n*n:0}}
+function sesDate(w,s){const d=parse(state.start);d.setDate(d.getDate()+(w-1)*7+state.days[s]);return d}
+function nextTest(){const t=today();for(const k of Object.keys(TESTDAY)){if(state.log[k]?.done)continue;const n=Math.round((sesDate(parseInt(k),k.slice(-1))-t)/864e5);if(n>=0)return TESTDAY[k]+(n===0?' ist heute':n===1?' ist morgen':' in '+n+' Tagen')}return''}
+function lvlCard(){const l=level(),nt=nextTest();
+  if(state.lvl==null||l.n<state.lvl){state.lvl=l.n;save()}else if(l.n>state.lvl){state.lvl=l.n;save();setTimeout(()=>{toast('Level '+l.n+': '+l.name+'!');confetti()},400)}
+  return`<div class="lvl"><div class="lh"><b>Level ${l.n} · ${l.name}</b><span>${fmt(l.xp,0)} XP</span></div><div class="bar"><i style="width:${l.b?Math.round((l.xp-l.a)/(l.b-l.a)*100):100}%"></i></div><p class="small mute">${l.b?'Noch '+fmt(l.b-l.xp,0)+' XP bis '+LV[l.n]:'Höchstes Level erreicht'}${nt?'. '+nt:''}</p></div>`}
+function tipCard(){const t=KNOW[Math.floor(today()/864e5)%KNOW.length];return`<div class="note tip"><b>Tipp des Tages: ${esc(t[0])}</b>${esc(t[1])}</div>`}
+/* Bestwerte, Kalender, Tagesform-Verlauf */
+function bestOf(m){const v=series(m.k).map(p=>p.v);return m.up?Math.max(...v):Math.min(...v)}
+function impHTML(){const r=MET.filter(m=>m.up!==2&&series(m.k).length);if(!r.length)return'<p class="mute small">Trag deinen Starttest ein, dann siehst du hier Bestwerte und Verbesserung.</p>';
+  const P=r.map(m=>{const f=series(m.k)[0].v,b=bestOf(m);return[m,b,f?(m.up?b-f:f-b)/f*100:0]}),mx=Math.max(10,...P.map(p=>Math.abs(p[2])));
+  return P.map(([m,b,p])=>`<div class="imp"><div class="ih"><b>${esc(m.n)}</b><span>Bestwert ${fmt(b,m.d)} ${m.u}</span></div><div class="ib"><i style="width:${Math.max(2,Math.abs(p)/mx*100)}%;background:${p>=0?'var(--grn)':'var(--red)'}"></i></div><small>${p>0?'+':''}${fmt(p,1)} % seit dem Start</small></div>`).join('')}
+function calHTML(){const t=ymd(today());let h='<div class="cal" aria-label="Trainingskalender"><span></span>'+D.map(d=>`<span>${d}</span>`).join('');
+  for(let w=1;w<=W12;w++){h+=`<span>W${w}</span>`;for(let i=0;i<7;i++){const d=parse(state.start);d.setDate(d.getDate()+(w-1)*7+i);const k=ymd(d),s='ABCD'.split('').find(x=>state.days[x]===i),c=s?(state.log[w+s]?.done?'d':k<t?'miss':'p'):'';
+    h+=`<i class="${c}${k===t?' t':''}${s==='D'?' o':''}" title="${esc(d.toLocaleDateString('de-DE'))}${s?' '+esc(title(w,s)):''}"></i>`}}return h+'</div>'}
+function readyHist(){const o=k=>parseInt(k)*10+'ABCD'.indexOf(k.slice(-1)),r=Object.entries(state.log).filter(([k,l])=>l.ready&&RQ.every(q=>l.ready[q[0]]!==undefined)).sort((a,b)=>o(a[0])-o(b[0])).slice(-10);
+  if(!r.length)return'<p class="mute small">Beantworte vor dem Training die drei Fragen unter Heute, dann siehst du hier deinen Verlauf.</p>';
+  return'<div class="rh">'+r.map(([k,l])=>{const v=RQ.reduce((a,q)=>a+l.ready[q[0]],0);return`<div><i style="height:${12+v*12}px;background:${v>=5?'var(--grn)':v>=3?'var(--ju)':'var(--red)'}"></i><small>${k}</small></div>`}).join('')+'</div><p class="small mute">Grün: fit, Blau: normal, Rot: müde. Wochennummer und Einheit darunter.</p>'}
+/* Teilen-Karte als Bild */
+async function shareCard(){const c=document.createElement('canvas');c.width=1080;c.height=1350;const x=c.getContext('2d'),F=(z,w)=>`italic ${w||800} ${z}px "Barlow Condensed","Arial Narrow",sans-serif`;
+  try{await document.fonts.load(F(100))}catch(e){}
+  x.fillStyle='#cf4429';x.fillRect(0,0,1080,1350);x.strokeStyle='rgba(255,255,255,.12)';x.lineWidth=6;
+  for(let i=0;i<6;i++){x.beginPath();x.moveTo(-200+i*220,1350);x.bezierCurveTo(200+i*220,900,500+i*120,500,1300,80+i*60);x.stroke()}
+  const l=level();x.fillStyle='#fff';x.font=F(54,700);x.fillText('SPRUNG + SPEED',80,130);x.font=F(150);x.fillText(l.name.toUpperCase(),80,300);
+  x.font='600 40px Inter,sans-serif';x.fillText('Level '+l.n+' · '+fmt(l.xp,0)+' XP · Woche '+Math.max(1,Math.min(W12,curWeek()))+' von 12',80,370);
+  const ms=MET.filter(m=>m.up!==2&&series(m.k).length).slice(0,4);let y=540;
+  if(!ms.length){x.font=F(90);x.fillText('Los geht’s!',80,y)}
+  ms.forEach(m=>{const s=series(m.k),b=bestOf(m),df=b-s[0].v;x.font=F(130);x.fillText(fmt(b,m.d)+' '+m.u,80,y);x.font='600 38px Inter,sans-serif';x.fillText(m.n+(s.length>1&&df?' · '+(df>0?'+':'')+fmt(df,m.d)+' '+m.u+' seit Start':''),80,y+56);y+=200});
+  x.font='600 36px Inter,sans-serif';x.fillText(doneN()+' Einheiten · '+(state.seen||[]).length+' Abzeichen',80,1280);
+  const blob=await new Promise(r=>c.toBlob(r,'image/png'));if(!blob)return;const f=new File([blob],'sprung-speed.png',{type:'image/png'});
+  if(navigator.canShare&&navigator.canShare({files:[f]})){try{await navigator.share({files:[f],title:'Sprung und Speed'})}catch(e){}return}
+  const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='sprung-speed.png';document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),5000)}
+/* Aussehen, Bildschirm wach halten */
+function applyTheme(){const r=document.documentElement;if(state.theme)r.dataset.theme=state.theme;else delete r.dataset.theme}
+let wl=null;async function wake(on){try{if(on&&!wl&&'wakeLock' in navigator){wl=await navigator.wakeLock.request('screen');wl.addEventListener('release',()=>wl=null)}else if(!on&&wl){await wl.release();wl=null}}catch(e){}}
+/* Dunk-Check: Höhe h (cm) -> y im Bild */
+function drawDunk(r,t){const Y=h=>200-h*.55;$('#dsvg').innerHTML=`<line x1="0" x2="200" y1="200" y2="200" stroke="var(--line)" stroke-width="2"/><rect x="176" y="${Y(355)}" width="6" height="${65*.55}" fill="var(--mute)"/><line x1="182" x2="182" y1="${Y(300)}" y2="200" stroke="var(--mute)" stroke-width="3"/><line x1="0" x2="200" y1="${Y(320)}" y2="${Y(320)}" stroke="var(--grn)" stroke-width="2" stroke-dasharray="5 5"/><line x1="128" x2="176" y1="${Y(305)}" y2="${Y(305)}" stroke="var(--red)" stroke-width="5" stroke-linecap="round"/>${r?`<rect x="40" y="${Y(r)}" width="36" height="${r*.55}" rx="6" fill="var(--mute)" opacity=".45"/><rect x="40" y="${Y(t)}" width="36" height="${(t-r)*.55}" rx="6" fill="var(--ju)"/>`:''}`}
+/* Intervall-Timer */
+let iv=null;
+function ivStop(){clearInterval(iv);iv=null;$('#ivgo').textContent='Start';$('#ivc').classList.remove('work','rest');wake(false)}
+$('#ivgo').onclick=()=>{unlock();if(iv){ivStop();$('#ivph').textContent='Gestoppt';return}
+  const W=Math.max(1,num($('#ivw').value)||20),P=Math.max(0,num($('#ivp').value)||0),R=Math.max(1,Math.round(num($('#ivr').value)||1));let r=1,work=true,end=Date.now()+W*1000,last=0;
+  tone(880,.3);wake(true);$('#ivgo').textContent='Stopp';
+  const t=()=>{let l=(end-Date.now())/1000;if(l<=0){if(work&&r>=R){ivStop();$('#ivt').textContent='Fertig';$('#ivph').textContent=R+' Runden geschafft';tone(988,.8,.4);return}
+      if(work&&P>0){work=false;end+=P*1000;tone(440,.4)}else{r++;work=true;end+=W*1000;tone(880,.3)}l=(end-Date.now())/1000}
+    const c=Math.ceil(l);if(c<=3&&c!==last){last=c;if(c>0)tone(660,.08)}
+    $('#ivt').textContent=c+' s';$('#ivph').textContent=(work?'Arbeit':'Pause')+' · Runde '+r+' von '+R;$('#ivc').classList.toggle('work',work);$('#ivc').classList.toggle('rest',!work)};
+  t();iv=setInterval(t,200)};
+/* Metronom */
+let mt=null;
+function mStart(){clearInterval(mt);const d=$('#mdot');mt=setInterval(()=>{tone(1400,.04,.35);d.classList.add('on');setTimeout(()=>d.classList.remove('on'),90)},60000/+$('#mbpm').value)}
+$('#mgo').onclick=()=>{unlock();if(mt){clearInterval(mt);mt=null;$('#mgo').textContent='Start';wake(false)}else{mStart();$('#mgo').textContent='Stopp';wake(true)}};
+$('#mbpm').oninput=e=>{$('#mval').textContent=e.target.value;if(mt)mStart()};
+
 /* ===================== Navigation und Ereignisse ===================== */
 function view(){return VIEWS.includes(location.hash.slice(1))?location.hash.slice(1):'heute'}
-function render(){const v=view();VIEWS.forEach(n=>{$('#v-'+n).hidden=n!==v});document.querySelectorAll('.tabs a').forEach(a=>a.setAttribute('aria-current',a.getAttribute('href')==='#'+v?'page':'false'));
+function render(){applyTheme();const v=view();VIEWS.forEach(n=>{$('#v-'+n).hidden=n!==v});document.querySelectorAll('.tabs a').forEach(a=>a.setAttribute('aria-current',a.getAttribute('href')==='#'+v?'page':'false'));
   ({heute:rHeute,plan:rPlan,uebungen:rEx,fortschritt:rProg,tools:rTools})[v]()}
 addEventListener('hashchange',()=>{render();scrollTo(0,0)});
 const msg=t=>{$('#msg').textContent=t};
@@ -666,6 +771,8 @@ document.addEventListener('click',e=>{
   else if(b.id==='cprev')coach(ci-1)
   else if(b.id==='cnext'){if(ci>=items(sel.w,sel.s).length-1){const lg=L();lg.done=true;lg.date=ymd(today());save();coachEnd();if(!checkBadges()){toast('Einheit geschafft. Stark!');confetti()}}else coach(ci+1)}
   else if(b.id==='done'){const lg=L();lg.done=!lg.done;if(lg.done){lg.date=ymd(today());save();if(!checkBadges()){toast('Einheit geschafft. Stark!');confetti()}}else{save();checkBadges()}rHeute()}
+  else if('theme' in d){state.theme=d.theme;save();applyTheme();rTools()}
+  else if(b.id==='share')shareCard();
   else if(d.rd){const[q,v]=d.rd.split(','),lg=L();lg.ready=Object.assign({},lg.ready,{[q]:+v});save();rHeute()}
   else if(b.id==='short'){const lg=L();lg.short=!lg.short;save();rHeute()}
   else if(d.vm){vmMode=d.vm;document.querySelectorAll('[data-vm]').forEach(x=>x.setAttribute('aria-pressed',x.dataset.vm===vmMode));va=vb=null;vInfo()}
@@ -691,13 +798,14 @@ document.addEventListener('input',e=>{const t=e.target;
   else if(t.id==='note'){L().note=t.value;save()}
   else if(t.id==='q')rEx();
   else if(['fjf','spf','rmk','rmr'].includes(t.id))calc();
+  else if(['dh','dr','dj'].includes(t.id)){state[t.id]=t.value.trim();save();calc()}
   else if(t.id==='bw'){state.bw=t.value.trim();save();calc()}
 });
 document.addEventListener('change',e=>{const t=e.target;
   if(t.dataset.day!==undefined){state.days[t.dataset.day]=+t.value;save();sel=pickToday()}
   else if(t.id==='st'&&t.value){state.start=t.value;save();sel=pickToday()}
   else if(t.id==='beep'){state.beep=t.checked;save()}
-  else if(t.id==='fjs'||t.id==='sps')calc();
+  else if(t.id==='fjs'||t.id==='sps'||t.id==='da')calc();
 });
 document.addEventListener('submit',e=>{if(e.target.id!=='tf')return;e.preventDefault();
   const t={date:$('#td').value||ymd(today())};let any=false;MET.forEach(x=>{const v=num($('#t_'+x.k).value);if(v!==null){t[x.k]=v;any=true}});
