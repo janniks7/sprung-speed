@@ -247,16 +247,17 @@ body.coaching #rest{bottom:calc(74px + env(safe-area-inset-bottom))}
 <section class="view pad top" id="v-tools" hidden>
   <h1>Tools</h1>
   <div class="card inst c-sp" id="inst" hidden><h3>Als App installieren</h3><ol class="steps"><li><span>Diese Seite in <b>Safari</b> öffnen</span></li><li><span>Unten auf <b>Teilen</b> tippen (Quadrat mit Pfeil)</span></li><li><span><b>Zum Home-Bildschirm</b> wählen, dann <b>Hinzufügen</b></span></li></ol><p class="small mute">Danach startet Sprung+Speed wie eine App: eigenes Icon, Vollbild, funktioniert auch offline.</p></div>
-  <div class="card vid"><h3>Messen per Video</h3>
-    <p class="small mute">Sprung oder Sprint mit dem iPhone filmen (am besten Zeitlupe, seitlich, Handy fest). Dann Bild für Bild zum Moment springen und markieren.</p>
+  <div class="card vid"><h3>Sprung oder Sprint messen</h3>
+    <p class="small mute">Lass dich von der Seite filmen, am besten in Zeitlupe und mit ruhig gehaltenem Handy. Dann zeigst du der App, wann du abhebst und wann du landest. Den Rest rechnet sie aus.</p>
     <div class="chips"><button class="chip" data-vm="jump" aria-pressed="true">Sprunghöhe</button><button class="chip" data-vm="sprint" aria-pressed="false">Sprintzeit</button></div>
-    <label class="field" style="margin-top:12px">Videoart<select id="vkind"><option value="s240">iPhone-Zeitlupe 240 fps</option><option value="s120">iPhone-Zeitlupe 120 fps</option><option value="n60">Normales Video 60 fps</option><option value="n30">Normales Video 30 fps</option></select></label>
+    <label class="field" style="margin-top:12px">Wie wurde gefilmt?<select id="vkind"><option value="s240">Zeitlupe</option><option value="n60">Normales Video</option><option value="s120">Zeitlupe (wenn der Wert doppelt so hoch wirkt)</option></select></label>
     <label class="btn red full" style="margin-top:12px;cursor:pointer">Video auswählen<input type="file" id="vf" accept="video/*" hidden></label>
     <div id="vw" hidden>
       <video id="vv" playsinline muted preload="auto"></video>
-      <input type="range" id="vs" min="0" max="1000" value="0" aria-label="Position im Video">
-      <div class="vbar"><button class="btn ghost" data-step="-1" aria-label="Ein Bild zurück">‹ Bild</button><span class="num" id="vt">0,000 s</span><button class="btn ghost" data-step="1" aria-label="Ein Bild vor">Bild ›</button></div>
-      <div class="grid2"><button class="btn ghost" id="vma">Abheben markieren</button><button class="btn ghost" id="vmb">Landung markieren</button></div>
+      <p id="vh" style="margin:0 0 6px;font-weight:600"></p>
+      <input type="range" id="vs" min="0" max="1000" value="0" aria-label="Im Video spulen">
+      <div class="grid2" style="margin:6px 0 10px"><button class="btn ghost" data-step="-1">‹ Zurück</button><button class="btn ghost" data-step="1">Vor ›</button></div>
+      <div class="grid2"><button class="btn ghost" id="vma">Abheben</button><button class="btn ghost" id="vmb">Landung</button></div>
       <p style="margin-top:12px"><span class="res" id="vr"></span> <span class="small mute" id="vrt"></span></p>
       <div class="row"><select id="vdist" hidden aria-label="Strecke"><option value="s10">10 m</option><option value="s30">30 m</option></select><button class="btn grn" id="vsave" hidden>In Fortschritt speichern</button></div>
     </div></div>
@@ -274,22 +275,14 @@ body.coaching #rest{bottom:calc(74px + env(safe-area-inset-bottom))}
     <div class="res" id="sw" style="font-size:64px">0:00.00</div>
     <div class="row" style="margin-top:12px"><button class="btn red" id="swgo">Start</button><button class="btn ghost" id="swlap">Runde</button><button class="btn ghost" id="swrst">Zurück</button></div>
     <div id="laps" style="margin-top:8px"></div></div>
-  <div class="card"><h3>Sprunghöhe aus Flugzeit</h3>
-    <p class="small mute">Sprung in Zeitlupe filmen. Bilder zählen vom Abheben bis zur Landung.</p>
-    <div class="grid2"><label>Bilder in der Luft<input id="fjf" inputmode="numeric" value="125"></label><label>Bilder pro Sekunde<select id="fjs"><option>240</option><option>120</option><option>60</option><option>30</option></select></label></div>
-    <p><span class="res" id="fjr"></span> <span class="mute small" id="fjt"></span></p>
-    <p class="small mute">Formel: Höhe = g × t² ÷ 8. Füße beim Abheben und Landen gestreckt halten, sonst wird der Wert zu hoch.</p></div>
-  <div class="card"><h3>Sprintzeit aus Video</h3>
-    <div class="grid2"><label>Bilder bis zur Linie<input id="spf" inputmode="numeric" value="456"></label><label>Bilder pro Sekunde<select id="sps"><option>240</option><option>120</option><option>60</option><option>30</option></select></label></div>
-    <p><span class="res" id="spr"></span></p></div>
   <div class="card"><h3>Maximalkraft schätzen</h3>
     <div class="grid2"><label>Gewicht (kg)<input id="rmk" inputmode="decimal" value="80"></label><label>Wiederholungen<input id="rmr" inputmode="numeric" value="5"></label></div>
     <p><span class="res" id="rmo"></span> <span class="mute small" id="rmb"></span></p></div>
-  <div class="card"><h3>Dunk-Check</h3><p class="small mute">Kommst du an den Basketballring (3,05 m)? Reichhöhe: stehend, Arm gestreckt, an der Wand gemessen.</p>
-    <div class="grid2"><label>Körpergröße (cm)<input id="dh" inputmode="numeric"></label><label>Reichhöhe (cm, optional)<input id="dr" inputmode="numeric"></label><label>Sprunghöhe (cm)<input id="dj" inputmode="decimal"></label></div>
-    <label class="row" style="margin-top:12px;font-size:15px"><input type="checkbox" id="da" style="min-height:24px;width:24px"> Mit Anlauf (grob +15 %)</label>
+  <div class="card"><h3>Dunk-Check</h3><p class="small mute">Kommst du an den Basketballring? Größe und Sprunghöhe eintragen. Genauer wird es, wenn du misst, wie hoch du im Stand mit gestrecktem Arm kommst.</p>
+    <div class="grid2"><label>Körpergröße (cm)<input id="dh" inputmode="numeric"></label><label>Arm-Höhe im Stand (optional)<input id="dr" inputmode="numeric" placeholder="cm"></label><label>Sprunghöhe (cm)<input id="dj" inputmode="decimal"></label></div>
+    <label class="row" style="margin-top:12px;font-size:15px"><input type="checkbox" id="da" style="min-height:24px;width:24px"> Mit Anlauf</label>
     <div class="dunk"><svg id="dsvg" viewBox="0 0 200 210" aria-hidden="true"></svg><div><span class="res" id="dres"></span><p class="small mute" id="dtxt"></p></div></div>
-    <div class="lg" style="margin-top:10px"><span><i style="background:var(--mute);opacity:.45"></i>Reichhöhe</span><span><i style="background:var(--ju)"></i>Sprung</span><span><i style="background:var(--red)"></i>Ring</span><span><i style="background:var(--grn)"></i>Dunk</span></div></div>
+    <div class="lg" style="margin-top:10px"><span><i style="background:var(--mute);opacity:.45"></i>Du im Stand</span><span><i style="background:var(--ju)"></i>Sprung</span><span><i style="background:var(--red)"></i>Ring</span><span><i style="background:var(--grn)"></i>Dunk</span></div></div>
   <h2>Grundlagen</h2>
   <div id="know"></div>
   <h2>Einstellungen</h2>
@@ -387,7 +380,7 @@ fly:{n:'Fliegender Sprint',k:'Sprint',y:'flying sprints technique max velocity',
 strd:{n:'Steigerungslauf',k:'Sprint',y:'strides running form',c:['Gleichmäßig von locker auf schnell','Gesicht und Schultern locker','Zurück gehen ist die Pause'],w:'Viel saubere Technik bei hohem Tempo, ohne volle Ermüdung.',r:90,f:[SPR,sw(SPR)],sp:360},
 hill:{n:'Bergsprint oder Schlitten',k:'Sprint',y:'sled sprint acceleration hill sprints',c:['Steigung 5 bis 10 % oder Schlitten mit 20 bis 30 % Körpergewicht','Starke Vorlage, kraftvoll nach hinten drücken','3 min Pause'],a:'Treppensprint, jede Stufe, oder Partner bremst mit Band',w:'Zwingt dich in die Beschleunigungsposition und baut Kraft im Sprint.',r:180,f:[Object.assign({},ACC,{x:118}),Object.assign(sw(ACC),{x:118})],p:[{k:'sled',x:34}],sp:380},
 sprinttest:{n:'Sprinttest 30 m',k:'Test',y:'30m sprint test',c:['Start, 10 m und 30 m abmessen, immer gleicher Untergrund','Fallstart','Handy filmt seitlich in Zeitlupe, oder Partner stoppt','Zeit = Bilder bis zur Linie ÷ Bilder pro Sekunde (Rechner unter Tools)','2 Versuche, 4 min Pause, der beste zählt'],w:'Ohne Messung weißt du nicht, ob der Plan wirkt.',r:240,f:[ACC,sw(ACC)],p:[{k:'cones'}],sp:330},
-cmj:{n:'Strecksprung maximal',k:'Sprung',y:'countermovement jump technique',c:['Hüftbreit stehen, schnell in die Hocke und sofort explodieren','Arme kräftig mitschwingen','Messen: Reichhöhe im Stand an der Wand markieren, dann höchsten Punkt im Sprung. Differenz = Sprunghöhe','Oder Flugzeit per Zeitlupe (Rechner unter Tools)'],w:'Reinster Ausdruck deiner Sprungkraft. Jeder Versuch maximal.',r:60,f:[{},DIP,UP],th:2,sp:650},
+cmj:{n:'Strecksprung maximal',k:'Sprung',y:'countermovement jump technique',c:['Hüftbreit stehen, schnell in die Hocke und sofort explodieren','Arme kräftig mitschwingen','Messen: im Stand mit gestrecktem Arm an der Wand markieren, dann im Sprung so hoch wie möglich tippen. Der Abstand ist deine Sprunghöhe','Oder filmen lassen und unter Tools mit „Sprung oder Sprint messen“ auswerten'],w:'Reinster Ausdruck deiner Sprungkraft. Jeder Versuch maximal.',r:60,f:[{},DIP,UP],th:2,sp:650},
 pogo:{n:'Pogo-Sprünge',k:'Sprung',y:'pogo jumps technique',c:['Fast gestreckte Beine, auf den Ballen','Boden kurz und hart abstoßen wie ein Flummi','Ferse berührt den Boden nicht'],w:'Macht Achillessehne und Waden reaktiv: die Feder für Sprint und Sprung.',r:60,f:[{l1:[182,180,125],l2:[178,180,125],a1:[195,125],a2:[190,125]},{air:16,l1:[180,180,160],l2:[178,180,160],a1:[195,125],a2:[190,125]}],sp:300},
 box:{n:'Box Jump',k:'Sprung',y:'box jump technique',c:['Kasten so hoch, dass du sicher und leise landest','Mit Ausholen maximal hochspringen','In halber Hocke landen','Herunter steigen, nicht springen'],a:'Auf eine stabile Mauer oder Bank',w:'Maximale Sprungleistung mit wenig Landebelastung.',r:75,f:[Object.assign({},DIP,{x:72}),{x:112,air:60,t:12,l1:[112,195,120],l2:[115,198,120],a1:[45,20],a2:[50,25]},{x:150,air:38,t:28,l1:[122,205,90],l2:[124,207,90],a1:[110,95],a2:[112,98]}],p:[{k:'box',x:152,w:56,h:38}],th:1,sp:700},
 broad:{n:'Standweitsprung',k:'Sprung',y:'standing broad jump technique',c:['Fußspitzen an die Linie, schwungvoll ausholen','Nach vorn oben abspringen','Landung stabil halten','Messen: Linie bis Ferse'],w:'Horizontale Kraft, eng verbunden mit der Beschleunigung.',r:75,f:[Object.assign({},DIP,{x:62}),{x:104,air:30,t:28,l1:[102,172,115],l2:[105,175,115],a1:[85,75],a2:[88,78]},{x:146,t:34,l1:[105,200,90],l2:[107,202,90],a1:[105,95],a2:[108,98]}],p:[{k:'line',at:'t1',fix:1}],th:1,sp:700},
@@ -655,14 +648,11 @@ function rTools(){
   calc();
 }
 function calc(){
-  const f=num($('#fjf').value),fs=num($('#fjs').value);
-  if(f&&fs){const t=f/fs,h=9.81*t*t/8*100;$('#fjr').textContent=fmt(h,1)+' cm';$('#fjt').textContent='Flugzeit '+fmt(t*1000,0)+' ms'}else{$('#fjr').textContent='';$('#fjt').textContent=''}
-  const sf=num($('#spf').value),ss=num($('#sps').value);$('#spr').textContent=sf&&ss?fmt(sf/ss,2)+' s':'';
   const dh=num($('#dh').value),dr=num($('#dr').value),dj=num($('#dj').value),reach=dr||(dh?Math.round(dh*1.33):null);
-  if(reach&&dj){const t=reach+dj*($('#da').checked?1.15:1),d=t-305;$('#dres').textContent=fmt(t,0)+' cm';$('#dtxt').textContent=(dr?'':'Reichhöhe geschätzt: '+reach+' cm. ')+(d>=15?'Dunk ist drin! '+fmt(d,0)+' cm über dem Ring.':d>=0?'Ring berührt. Für einen Dunk fehlen etwa '+fmt(15-d,0)+' cm.':'Bis zum Ring fehlen noch '+fmt(-d,0)+' cm.');drawDunk(reach,t)}
-  else{$('#dres').textContent='';$('#dtxt').textContent='Größe oder Reichhöhe und Sprunghöhe eintragen.';drawDunk(0,0)}
+  if(reach&&dj){const t=reach+dj*($('#da').checked?1.15:1),d=t-305;$('#dres').textContent=d>=15?'Dunk!':d>=0?'Ring!':'−'+fmt(-d,0)+' cm';$('#dtxt').textContent=(d>=15?'Du kommst über den Ring. Dunken ist drin!':d>=0?'Du berührst den Ring. Für einen Dunk fehlen noch etwa '+fmt(15-d,0)+' cm.':'So viel fehlt dir noch bis zum Ring. Weiter trainieren!');drawDunk(reach,t)}
+  else{$('#dres').textContent='';$('#dtxt').textContent='Größe und Sprunghöhe eintragen.';drawDunk(0,0)}
   const k=num($('#rmk').value),r=num($('#rmr').value),bw=num(state.bw);
-  if(k&&r&&r<=12){const o=r===1?k:k*(1+r/30);$('#rmo').textContent=fmt(o,1)+' kg';$('#rmb').textContent=bw?'= '+fmt(o/bw,2)+' × Körpergewicht':'Körpergewicht eintragen für das Verhältnis'}else{$('#rmo').textContent=r>12?'max. 12 Wdh.':'';$('#rmb').textContent=''}
+  if(k&&r&&r<=12){const o=r===1?k:k*(1+r/30);$('#rmo').textContent=fmt(o,1)+' kg';$('#rmb').textContent=bw?'Das ist das '+fmt(o/bw,1)+'-Fache deines Körpergewichts.':'Körpergewicht eintragen für das Verhältnis'}else{$('#rmo').textContent=r>12?'max. 12 Wdh.':'';$('#rmb').textContent=''}
 }
 let sw0=0,swAcc=0,swRun=false,laps=[];
 const swf=ms=>Math.floor(ms/60000)+':'+pad(Math.floor(ms/1000)%60)+'.'+pad(Math.floor(ms/10)%100);
@@ -675,9 +665,11 @@ $('#swrst').onclick=()=>{swRun=false;swAcc=0;laps=[];$('#swgo').textContent='Sta
 /* Video-Messung: [Zeitlupenfaktor, Bilder pro Videosekunde] */
 const VT={s240:[8,30],s120:[4,30],n60:[1,60],n30:[1,30]},vv=$('#vv');let vmMode='jump',va=null,vb=null;
 function vRes(){if(va===null||vb===null||vb<=va)return null;const t=(vb-va)/VT[$('#vkind').value][0];return vmMode==='jump'?9.81*t*t/8*100:t}
-function vInfo(){const j=vmMode==='jump',r=vRes();$('#vt').textContent=fmt(vv.currentTime||0,3)+' s';
-  $('#vma').textContent=(j?'Abheben':'Start')+(va!==null?': '+fmt(va,2)+' s':' markieren');$('#vmb').textContent=(j?'Landung':'Ziel')+(vb!==null?': '+fmt(vb,2)+' s':' markieren');
-  $('#vr').textContent=r===null?'':j?fmt(r,1)+' cm':fmt(r,2)+' s';$('#vrt').textContent=r===null?(va!==null&&vb!==null?'Landung/Ziel muss nach Abheben/Start liegen':''):j?'Flugzeit '+fmt((vb-va)/VT[$('#vkind').value][0]*1000,0)+' ms':'Laufzeit';
+function vInfo(){const j=vmMode==='jump',r=vRes(),A=j?'Abheben':'Start',B=j?'Landung':'Ziel';
+  $('#vh').textContent=va===null?`1. Spul zu dem Moment, in dem ${j?'die Füße den Boden verlassen':'du losläufst'}, und tippe auf „${A}“.`:vb===null?`2. Jetzt zu dem Moment, in dem ${j?'du wieder landest':'du im Ziel bist'}, und tippe auf „${B}“.`:'Fertig. Falsch markiert? Einfach neu spulen und nochmal tippen.';
+  $('#vma').textContent=A+(va!==null?' ✓':'');$('#vmb').textContent=B+(vb!==null?' ✓':'');
+  $('#vr').textContent=r===null?'':j?fmt(r,0)+' cm':fmt(r,2)+' s';
+  $('#vrt').textContent=r===null?(va!==null&&vb!==null?`${B} muss nach ${j?'dem Abheben':'dem Start'} kommen.`:''):j?'So hoch bist du gesprungen.':'So schnell warst du.';
   $('#vsave').hidden=r===null;$('#vdist').hidden=j||r===null}
 $('#vf').onchange=e=>{const f=e.target.files[0];if(!f)return;if(vv.src)URL.revokeObjectURL(vv.src);vv.src=URL.createObjectURL(f);va=vb=null;$('#vw').hidden=false;vv.load();vv.play().then(()=>vv.pause()).catch(()=>{});vInfo()};
 ['seeked','loadeddata','timeupdate'].forEach(ev=>vv.addEventListener(ev,()=>{if(vv.duration)$('#vs').value=Math.round(vv.currentTime/vv.duration*1000);vInfo()}));
@@ -797,7 +789,7 @@ document.addEventListener('input',e=>{const t=e.target;
   if(t.dataset.kg){const lg=L();lg.kg[t.dataset.kg]=t.value.trim();save()}
   else if(t.id==='note'){L().note=t.value;save()}
   else if(t.id==='q')rEx();
-  else if(['fjf','spf','rmk','rmr'].includes(t.id))calc();
+  else if(['rmk','rmr'].includes(t.id))calc();
   else if(['dh','dr','dj'].includes(t.id)){state[t.id]=t.value.trim();save();calc()}
   else if(t.id==='bw'){state.bw=t.value.trim();save();calc()}
 });
@@ -805,7 +797,7 @@ document.addEventListener('change',e=>{const t=e.target;
   if(t.dataset.day!==undefined){state.days[t.dataset.day]=+t.value;save();sel=pickToday()}
   else if(t.id==='st'&&t.value){state.start=t.value;save();sel=pickToday()}
   else if(t.id==='beep'){state.beep=t.checked;save()}
-  else if(t.id==='fjs'||t.id==='sps'||t.id==='da')calc();
+  else if(t.id==='da')calc();
 });
 document.addEventListener('submit',e=>{if(e.target.id!=='tf')return;e.preventDefault();
   const t={date:$('#td').value||ymd(today())};let any=false;MET.forEach(x=>{const v=num($('#t_'+x.k).value);if(v!==null){t[x.k]=v;any=true}});
