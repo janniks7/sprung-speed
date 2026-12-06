@@ -141,8 +141,8 @@ details[open] summary::after{content:"–"}
 details p{font-size:15px}
 .lap{display:flex;justify-content:space-between;border-bottom:1px solid var(--line);padding:6px 0;font-variant-numeric:tabular-nums}
 /* tab bar */
-.tabs{position:fixed;left:0;right:0;bottom:0;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));background:color-mix(in srgb,var(--bg) 82%,transparent);-webkit-backdrop-filter:blur(18px);backdrop-filter:blur(18px);border-top:1px solid var(--line);padding-bottom:env(safe-area-inset-bottom);z-index:5}
-.tabs a{display:grid;justify-items:center;gap:2px;padding:8px 0 6px;color:var(--mute);text-decoration:none;font-size:12px;font-weight:600;min-height:56px}
+.tabs{position:fixed;left:0;right:0;bottom:0;display:grid;grid-template-columns:repeat(6,minmax(0,1fr));background:color-mix(in srgb,var(--bg) 82%,transparent);-webkit-backdrop-filter:blur(18px);backdrop-filter:blur(18px);border-top:1px solid var(--line);padding-bottom:env(safe-area-inset-bottom);z-index:5}
+.tabs a{display:grid;justify-items:center;gap:2px;padding:8px 0 6px;color:var(--mute);text-decoration:none;font-size:clamp(10px,3.1vw,12px);letter-spacing:-.1px;font-weight:600;min-height:56px}
 .tabs a[aria-current=page]{color:var(--red)}
 .tabs svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 /* rest timer */
@@ -229,6 +229,12 @@ body.coaching #rest{bottom:calc(74px + env(safe-area-inset-bottom))}
 .dunk{display:grid;grid-template-columns:110px minmax(0,1fr);gap:14px;align-items:center;margin-top:12px}.dunk svg{width:100%;height:auto;display:block}
 .ex .seg{grid-template-columns:repeat(3,minmax(0,1fr));margin-top:10px}.ex .seg span{grid-column:1/-1}.seg button{white-space:nowrap;hyphens:none}
 .focus{background:var(--card);border-radius:16px;padding:14px;margin:10px 0;border-left:5px solid var(--cc)}.focus b{font-family:var(--disp);font-style:italic;font-weight:800;font-size:22px;text-transform:uppercase}.focus p{margin:4px 0 0}.focus .chips{margin-top:10px}
+.fimg{display:block;width:100%;max-height:46vh;object-fit:cover;border-radius:14px;margin-top:12px}
+.btn[disabled]{opacity:.5}
+.fres{margin-top:16px;border-top:1px solid var(--line);padding-top:14px}
+.macro{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:12px 0}
+.macro div{background:var(--bg);border-radius:12px;padding:10px 8px;display:grid;gap:2px;min-width:0}.macro b{font-size:20px}.macro span{font-size:12px;color:var(--mute);hyphens:manual}.macro i{height:4px;border-radius:2px;margin-top:4px}
+.fl{display:flex;justify-content:space-between;align-items:center;gap:12px;border-bottom:1px solid var(--line);padding:8px 0;font-size:15px}.fl span:first-child{min-width:0}.fl span:last-child{white-space:nowrap;color:var(--mute)}
 .sig.go{background:var(--grn);color:#fff}.sig.bad{background:var(--red);color:#fff}
 @media (prefers-reduced-motion:no-preference){.view:not([hidden]){animation:vin .22s ease-out}@keyframes vin{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}.medal{transition:transform .2s}.badge:not(.off) .medal:hover{transform:scale(1.06)}}
 @media (prefers-reduced-motion:no-preference){.set,.cell,.btn,.go,.exc{transition:background .15s,transform .12s}.set:active,.btn:active,.go:active,.exc:active{transform:scale(.95)}}
@@ -246,6 +252,11 @@ body.coaching #rest{bottom:calc(74px + env(safe-area-inset-bottom))}
   <div class="exgrid" id="exlist"></div>
 </section>
 <section class="view pad top" id="v-fortschritt" hidden></section>
+<section class="view pad top" id="v-essen" hidden>
+  <h1>Essen</h1>
+  <p class="mute">Mach ein Foto von deinem Essen. Claude schätzt Kalorien und Eiweiß und sagt dir, was für dein Training gut ist.</p>
+  <div id="food"></div>
+</section>
 <section class="view pad top" id="v-tools" hidden>
   <h1>Tools</h1>
   <div class="card inst c-sp" id="inst" hidden><h3>Als App installieren</h3><ol class="steps"><li><span>Diese Seite in <b>Safari</b> öffnen</span></li><li><span>Unten auf <b>Teilen</b> tippen (Quadrat mit Pfeil)</span></li><li><span><b>Zum Home-Bildschirm</b> wählen, dann <b>Hinzufügen</b></span></li></ol><p class="small mute">Danach startet Sprung+Speed wie eine App: eigenes Icon, Vollbild, funktioniert auch offline.</p></div>
@@ -296,6 +307,7 @@ body.coaching #rest{bottom:calc(74px + env(safe-area-inset-bottom))}
   <a href="#plan"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg>Plan</a>
   <a href="#uebungen"><svg viewBox="0 0 24 24"><circle cx="12" cy="5" r="2.2"/><path d="M12 8v6l-3 7M12 14l3 7M7 10l5-1 5 1"/></svg>Übungen</a>
   <a href="#fortschritt"><svg viewBox="0 0 24 24"><path d="M3 18 9 11l4 4 8-9"/><path d="M15 6h6v6"/></svg>Fortschritt</a>
+  <a href="#essen"><svg viewBox="0 0 24 24"><path d="M7 3v8M4.5 3v5a2.5 2.5 0 0 0 5 0V3M7 11v10M17.5 21V3c-2.5 1.5-3.5 5-3.5 8h3.5"/></svg>Essen</a>
   <a href="#tools"><svg viewBox="0 0 24 24"><circle cx="12" cy="13" r="8"/><path d="M12 13V9M10 2h4M12 2v3"/></svg>Tools</a>
 </nav>
 <script>
@@ -420,7 +432,7 @@ const KNOW=[
 const MET=[{k:'cmj',n:'Sprunghöhe',u:'cm',up:1,d:1},{k:'broad',n:'Weitsprung',u:'cm',up:1,d:0},{k:'s10',n:'10 m',u:'s',up:0,d:2},{k:'s30',n:'30 m',u:'s',up:0,d:2},{k:'sq',n:'Kniebeuge max',u:'kg',up:1,d:1},{k:'bw',n:'Gewicht',u:'kg',up:2,d:1}];
 const CC={Sprint:'c-sp',Test:'c-sp',Sprung:'c-ju',Kraft:'c-kr',Vorbereitung:'c-vo',Erholung:'c-vo'};
 const GRP={Vorbereitung:'Aufwärmen',Sprint:'Schnelligkeit',Sprung:'Schnelligkeit',Test:'Tests',Kraft:'Kraft',Erholung:'Erholung'};
-const VIEWS=['heute','plan','uebungen','fortschritt','tools'];
+const VIEWS=['heute','plan','uebungen','fortschritt','essen','tools'];
 
 /* ===================== Helfer und Speicher ===================== */
 const $=s=>document.querySelector(s);
@@ -700,10 +712,44 @@ function readyHist(){const o=k=>parseInt(k)*10+'ABCD'.indexOf(k.slice(-1)),r=Obj
 function applyTheme(){const r=document.documentElement;if(state.theme)r.dataset.theme=state.theme;else delete r.dataset.theme}
 let wl=null;async function wake(on){try{if(on&&!wl&&'wakeLock' in navigator){wl=await navigator.wakeLock.request('screen');wl.addEventListener('release',()=>wl=null)}else if(!on&&wl){await wl.release();wl=null}}catch(e){}}
 
+/* Essen: Foto -> Claude schätzt Kalorien (nur in der Claude-Version, die Home-Bildschirm-App verlinkt dorthin) */
+const CLAUDE_URL='https://claude.ai/artifact/GAo4hSpcZe1YknjN19F1ub';
+let SM=null,smState=window.claude?.use?'wait':'no',foodImg=null,foodNote='',foodRes=null,foodBusy=false,foodErr='';
+if(smState==='wait')claude.use('sample').then(x=>{SM=x;smState=x?'ok':'no'}).catch(()=>{smState='no'}).finally(()=>{if(view()==='essen')rFood()});
+async function shrink(f){try{const b=await createImageBitmap(f),k=Math.min(1,1024/Math.max(b.width,b.height)),c=document.createElement('canvas');c.width=Math.round(b.width*k);c.height=Math.round(b.height*k);c.getContext('2d').drawImage(b,0,0,c.width,c.height);return await new Promise(r=>c.toBlob(x=>r(x||f),'image/jpeg',.85))}catch(e){return f}}
+function rFood(){const d=ymd(today()),list=(state.food||{})[d]||[],tk=list.reduce((a,x)=>a+x.k,0),tp=list.reduce((a,x)=>a+x.p,0),bw=num(state.bw),pt=bw?Math.round(bw*1.8):null,r=foodRes;
+  const top=smState==='no'?`<div class="card"><h3>Essen analysieren</h3><p>Die Foto-Analyse macht Claude. Sie funktioniert, wenn du die App in der Claude-App öffnest.</p><a class="btn red full" href="${CLAUDE_URL}" target="_blank" rel="noopener" style="margin-top:12px">In Claude öffnen</a></div>`
+  :`<div class="card"><h3>Essen analysieren</h3>
+    <label class="btn red full" style="cursor:pointer">${foodImg?'Anderes Foto':'Foto machen oder auswählen'}<input type="file" id="ff" accept="image/*" hidden></label>
+    ${foodImg?`<img class="fimg" src="${foodImg.url}" alt="Dein Essen">`:''}
+    <label class="field" style="margin-top:12px">Was ist drauf? (optional, macht es genauer)<input id="fnote" placeholder="z. B. großer Teller, 2 Eier, Vollkornbrot" value="${esc(foodNote)}"></label>
+    <button class="btn grn full" id="fgo" style="margin-top:12px"${(!foodImg&&!foodNote.trim())||foodBusy||smState!=='ok'?' disabled':''}>${foodBusy?'Claude schaut sich dein Essen an …':smState==='wait'?'Verbinde mit Claude …':'Kalorien schätzen'}</button>
+    ${foodErr?`<p class="small" style="color:var(--red);margin-top:8px">${esc(foodErr)}</p>`:''}
+    ${r?`<div class="fres"><div class="lh"><b>${esc(r.name)}</b><span>${fmt(r.kcal,0)} kcal</span></div>
+      <div class="macro">${[['Eiweiß',r.protein,'var(--grn)'],['Kohlen­hydrate',r.carbs,'var(--ju)'],['Fett',r.fat,'var(--red)']].map(([n,v,c])=>`<div><b>${fmt(v,0)} g</b><span>${n}</span><i style="background:${c}"></i></div>`).join('')}</div>
+      ${r.items.map(i=>`<div class="fl"><span>${esc(i.name)}${i.grams?` (${fmt(i.grams,0)} g)`:''}</span><span>${fmt(i.kcal,0)} kcal</span></div>`).join('')}
+      ${r.tip?`<div class="note tip" style="margin:12px 0 8px">${esc(r.tip)}</div>`:''}
+      <p class="small mute">Geschätzt aus dem Foto, kann um etwa 20 % danebenliegen.</p>
+      ${r.kcal?'<button class="btn red full" id="fadd" style="margin-top:10px">Zu heute hinzufügen</button>':''}</div>`:''}</div>`;
+  $('#food').innerHTML=top+`<h2>Heute gegessen</h2>
+    <div class="tiles"><div class="tile"><div class="num">${fmt(tk,0)}<small>kcal</small></div><div class="small mute">Kalorien</div></div><div class="tile"><div class="num">${fmt(tp,0)}<small>g</small></div><div class="small mute">Eiweiß${pt?' von '+pt+' g':''}</div></div></div>
+    ${pt?`<div class="bar"><i style="width:${Math.min(100,Math.round(tp/pt*100))}%"></i></div><p class="small mute">Für Muskelaufbau etwa 1,8 g Eiweiß pro kg Körpergewicht am Tag.</p>`:'<p class="small mute">Trag unter Tools dein Körpergewicht ein, dann siehst du dein Eiweiß-Ziel.</p>'}
+    ${list.map((x,i)=>`<div class="fl"><span>${esc(x.n)}</span><span>${fmt(x.k,0)} kcal · ${fmt(x.p,0)} g <button class="x" data-fdel="${i}" aria-label="${esc(x.n)} löschen">×</button></span></div>`).join('')}`}
+async function analyze(){if(!SM)return;foodBusy=true;foodErr='';foodRes=null;rFood();
+  const bw=num(state.bw),opts={modelTier:'default'};
+  if(foodImg){const lim=await SM.limits().catch(()=>({}));if(lim&&lim.images)opts.images=[foodImg.blob];else if(!foodNote.trim()){foodBusy=false;foodErr='Fotos gehen hier gerade nicht. Beschreib dein Essen im Textfeld.';return rFood()}}
+  const prompt=`Du bist Ernährungsberater für einen jungen Sportler, der Sprungkraft und Sprint trainiert${bw?` und ${bw} kg wiegt`:''}. Schätze die Mahlzeit${opts.images?' auf dem Foto':''}${foodNote.trim()?`. Angabe des Sportlers: »${foodNote.trim().slice(0,200)}«`:''}. Schätze Portionsgrößen realistisch. Antworte nur mit JSON: {"name": kurzer deutscher Name, "items": [{"name": deutsch, "grams": Zahl, "kcal": Zahl}], "kcal": Zahl, "protein": Gramm, "carbs": Gramm, "fat": Gramm, "tip": ein kurzer, freundlicher deutscher Satz ohne Fachwörter, was an der Mahlzeit gut für Kraft und Erholung ist oder was er besser machen kann}. Ist kein Essen zu sehen, dann "name": "Kein Essen erkannt" und alle Zahlen 0.`;
+  try{const x=await SM.json(prompt,opts),N=v=>Math.max(0,Math.round(Number(v)||0));
+    foodRes={name:String(x?.name||'Mahlzeit').slice(0,60),kcal:N(x?.kcal),protein:N(x?.protein),carbs:N(x?.carbs),fat:N(x?.fat),items:(Array.isArray(x?.items)?x.items:[]).slice(0,8).map(i=>({name:String(i?.name||'').slice(0,40),grams:N(i?.grams),kcal:N(i?.kcal)})),tip:String(x?.tip||'').slice(0,240)}}
+  catch(e){foodErr=e?.code==='rate_limited'?'Gerade zu viele Anfragen. Versuch es in einer Minute nochmal.':e?.code==='not_granted'?'Claude hat keinen Zugriff bekommen. Erlaube ihn, wenn danach gefragt wird.':'Das hat nicht geklappt. Versuch es nochmal.'}
+  foodBusy=false;rFood()}
+document.addEventListener('change',async e=>{if(e.target.id!=='ff'||!e.target.files[0])return;const b=await shrink(e.target.files[0]);if(foodImg)URL.revokeObjectURL(foodImg.url);foodImg={blob:b,url:URL.createObjectURL(b)};foodRes=null;foodErr='';rFood()});
+document.addEventListener('input',e=>{if(e.target.id==='fnote'){foodNote=e.target.value;$('#fgo').disabled=(!foodImg&&!foodNote.trim())||foodBusy||smState!=='ok'}});
+
 /* ===================== Navigation und Ereignisse ===================== */
 function view(){return VIEWS.includes(location.hash.slice(1))?location.hash.slice(1):'heute'}
 function render(){applyTheme();const v=view();VIEWS.forEach(n=>{$('#v-'+n).hidden=n!==v});document.querySelectorAll('.tabs a').forEach(a=>a.setAttribute('aria-current',a.getAttribute('href')==='#'+v?'page':'false'));
-  ({heute:rHeute,plan:rPlan,uebungen:rEx,fortschritt:rProg,tools:rTools})[v]()}
+  ({heute:rHeute,plan:rPlan,uebungen:rEx,fortschritt:rProg,essen:rFood,tools:rTools})[v]()}
 addEventListener('hashchange',()=>{render();scrollTo(0,0)});
 const msg=t=>{$('#msg').textContent=t};
 document.addEventListener('click',e=>{
@@ -723,6 +769,10 @@ document.addEventListener('click',e=>{
   else if(b.id==='cnext'){if(ci>=items(sel.w,sel.s).length-1){const lg=L();lg.done=true;lg.date=ymd(today());save();coachEnd();if(!checkBadges()){toast('Einheit geschafft. Stark!');confetti()}}else coach(ci+1)}
   else if(b.id==='done'){const lg=L();lg.done=!lg.done;if(lg.done){lg.date=ymd(today());save();if(!checkBadges()){toast('Einheit geschafft. Stark!');confetti()}}else{save();checkBadges()}rHeute()}
   else if('theme' in d){state.theme=d.theme;save();applyTheme();rTools()}
+  else if(b.id==='fgo')analyze();
+  else if(b.id==='fadd'&&foodRes){const k=ymd(today()),f=state.food=state.food||{};(f[k]=f[k]||[]).push({n:foodRes.name,k:foodRes.kcal,p:foodRes.protein,c:foodRes.carbs,f:foodRes.fat});
+    Object.keys(f).forEach(x=>{if(x<ymd(new Date(Date.now()-30*864e5)))delete f[x]});save();if(foodImg)URL.revokeObjectURL(foodImg.url);foodImg=null;foodNote='';foodRes=null;toast('Zu heute hinzugefügt');rFood()}
+  else if(d.fdel){const l=(state.food||{})[ymd(today())];if(l){l.splice(+d.fdel,1);save();rFood()}}
   else if(d.rpe){const[i,v]=d.rpe.split(','),lg=L();lg.rpe=Object.assign({},lg.rpe,{[i]:+v});save();rHeute()}
   else if(b.id==='chk'){const v=num($('#chkv').value);if(v===null||v<5||v>150){toast('Bitte deine Sprunghöhe in cm eintragen, z. B. 45');return}
     const lg=L(),pv=series('cmj').slice(-3).map(p=>p.v);lg.check={v,avg:pv.length?pv.reduce((a,c)=>a+c)/pv.length:null};save();addTest({date:ymd(today()),cmj:v});rHeute()}
